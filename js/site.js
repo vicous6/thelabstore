@@ -9,9 +9,21 @@ $("g-thumbs")?.addEventListener("click", (ev) => {
   for (const o of $("g-thumbs").children) o.setAttribute("aria-pressed", o === b);
 });
 
-// catalogue
+// home: environments or props
+if ($("kinds")) {
+  const pick = () => {
+    const links = [...$("kinds").children], on = links.find((a) => a.hash === location.hash) || links[0], kind = on.hash.slice(1);
+    for (const a of links) a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    for (const p of $("packs").children) p.hidden = kind !== "all" && p.dataset.kind !== kind;
+    $("packs").classList.toggle("one", $("packs").querySelectorAll(":scope > :not([hidden])").length === 1);
+  };
+  addEventListener("hashchange", pick);
+  pick();
+}
+
+// what is inside a pack
 if ($("list")) {
-  const cards = [...document.querySelectorAll(".card")], cats = [...document.querySelectorAll(".cat")], packs = [...document.querySelectorAll(".pack-title")];
+  const cards = [...document.querySelectorAll(".card")], cats = [...document.querySelectorAll(".cat")];
   const links = new Map([...document.querySelectorAll("#side a")].map((a) => [a.hash.slice(1), a]));
   const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const words = new Map(cards.map((c) => [c, plain([c.textContent, c.dataset.text, c.dataset.name.replace(/([a-z])([A-Z])/g, "$1 $2").replaceAll("_", " "), c.closest(".cat").querySelector("h2").firstChild.data].join(" "))]));
@@ -26,7 +38,6 @@ if ($("list")) {
       s.querySelector("h2 small").textContent = n;
       links.get(s.id).hidden = !n;
     }
-    packs.forEach((p, i) => (p.hidden = !cats.some((s) => s.id.startsWith(i ? "ch-" : "sv-") && !s.hidden)));
     $("none").hidden = shown().length > 0;
   };
   $("q").addEventListener("input", search);
@@ -66,7 +77,6 @@ if ($("list")) {
     $("v-text").textContent = d.text;
     $("v-text").hidden = d.text === c.textContent;
     $("v-name").textContent = d.name;
-    $("v-pack").textContent = d.id.startsWith("sv") ? "Sweet Village" : "Curio House";
     $("v-size").textContent = d.size;
     $("v-tris").textContent = d.tris;
     $("v-lods").textContent = d.lods;
