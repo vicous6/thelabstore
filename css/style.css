@@ -32,6 +32,8 @@ section.wrap > h2 { margin-bottom: 1.5rem; }
 .btn.ghost { background: var(--bg-2); color: var(--text); border-color: var(--line); }
 .btn.ghost:hover { background: var(--bg-3); filter: none; }
 .btn.ghost svg { color: var(--amber); }
+.join svg { width: 1.3rem; height: 1.3rem; }
+.btn.join svg { color: inherit; }
 .soon { display: inline-block; font-size: .9rem; font-weight: 600; color: var(--amber); background: var(--amber-soft); padding: .5rem .85rem; border-radius: .6rem; }
 
 /* top bar */
@@ -178,10 +180,8 @@ details p { padding: 0 0 1.2rem 1.1rem; }
   .side small { display: none; }
 }
 @media (max-width: 640px) {
-  .join { display: none; }
+  .top .nav { display: none; }  /* the logo leads to the packs, the footer to support */
   .top-in { gap: 1rem; justify-content: space-between; }
-  .nav { flex: none; }
-  .nav a { padding-inline: .6rem; }
   .kinds { width: 100%; }
   .kinds a { flex: 1; text-align: center; padding-inline: .4rem; }
   .home-head { padding-block: 1.4rem 1.1rem; gap: 1rem; }
