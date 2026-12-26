@@ -1,0 +1,82 @@
+const $ = (id) => document.getElementById(id);
+
+// pack pages: the strip of pictures
+$("g-thumbs")?.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  $("g-main").src = b.dataset.src;
+  $("g-main").alt = b.dataset.alt;
+  for (const o of $("g-thumbs").children) o.setAttribute("aria-pressed", o === b);
+});
+
+// catalogue
+if ($("list")) {
+  const cards = [...document.querySelectorAll(".card")], cats = [...document.querySelectorAll(".cat")], packs = [...document.querySelectorAll(".pack-title")];
+  const links = new Map([...document.querySelectorAll("#side a")].map((a) => [a.hash.slice(1), a]));
+  const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const words = new Map(cards.map((c) => [c, plain([c.textContent, c.dataset.text, c.dataset.name.replace(/([a-z])([A-Z])/g, "$1 $2").replaceAll("_", " "), c.closest(".cat").querySelector("h2").firstChild.data].join(" "))]));
+  const shown = () => cards.filter((c) => !c.parentElement.hidden);
+
+  const search = () => {
+    const q = plain($("q").value).split(/\s+/).filter(Boolean);
+    for (const c of cards) c.parentElement.hidden = !q.every((w) => words.get(c).includes(w));
+    for (const s of cats) {
+      const n = s.querySelectorAll("li:not([hidden])").length;
+      s.hidden = !n;
+      s.querySelector("h2 small").textContent = n;
+      links.get(s.id).hidden = !n;
+    }
+    packs.forEach((p, i) => (p.hidden = !cats.some((s) => s.id.startsWith(i ? "ch-" : "sv-") && !s.hidden)));
+    $("none").hidden = shown().length > 0;
+  };
+  $("q").addEventListener("input", search);
+  if ($("q").value) search();
+
+  // the category being read is lit in the menu
+  let on;
+  const spy = () => {
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 40;
+    const now = cats.filter((s) => !s.hidden && s.getBoundingClientRect().top < line).pop() || cats.find((s) => !s.hidden);
+    const a = now && links.get(now.id);
+    if (a === on) return;
+    on?.classList.remove("on");
+    on?.removeAttribute("aria-current");
+    on = a;
+    if (!a) return;
+    a.classList.add("on");
+    a.setAttribute("aria-current", "true");
+    const s = $("side"), r = a.getBoundingClientRect(), b = s.getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom) s.scrollTo({ left: s.scrollLeft + r.left - b.left - 16, top: s.scrollTop + r.top - b.top - 60 });
+  };
+  let wait;
+  addEventListener("scroll", () => { wait ||= requestAnimationFrame(() => { wait = 0; spy(); }); }, { passive: true });
+  spy();
+
+  // one asset, close up
+  let at;
+  const show = (c) => {
+    at = c;
+    const d = c.dataset, img = $("v-img");
+    img.src = c.querySelector("img").src;                 // the small one at once, the large one when it is ready
+    const big = new Image();
+    big.onload = () => { if (at === c) img.src = big.src; };
+    big.src = `img/l/${d.id}.webp`;
+    img.alt = d.text;
+    $("v-title").textContent = c.textContent;
+    $("v-text").textContent = d.text;
+    $("v-text").hidden = d.text === c.textContent;
+    $("v-name").textContent = d.name;
+    $("v-pack").textContent = d.id.startsWith("sv") ? "Sweet Village" : "Curio House";
+    $("v-size").textContent = d.size;
+    $("v-tris").textContent = d.tris;
+    $("v-lods").textContent = d.lods;
+  };
+  const step = (k) => { const l = shown(); show(l[(l.indexOf(at) + k + l.length) % l.length]); };
+  $("list").addEventListener("click", (ev) => { const c = ev.target.closest(".card"); if (c) { show(c); $("view").showModal(); } });
+  $("v-prev").addEventListener("click", () => step(-1));
+  $("v-next").addEventListener("click", () => step(1));
+  $("v-close").addEventListener("click", () => $("view").close());
+  $("view").addEventListener("click", (ev) => { if (ev.target === $("view")) $("view").close(); });
+  $("view").addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") step(1); if (ev.key === "ArrowLeft") step(-1); });
+  $("view").addEventListener("close", () => { at.focus({ preventScroll: true }); at.scrollIntoView({ block: "nearest" }); });
+}
