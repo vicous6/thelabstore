@@ -1,5 +1,13 @@
 const $ = (id) => document.getElementById(id);
 
+// a picture the server failed to send is asked for again, twice at most
+const again = (img) => {
+  const n = +(img.dataset.tries || 0), src = img.getAttribute("src").split("?")[0];
+  if (n < 2) { img.dataset.tries = n + 1; setTimeout(() => { if (img.getAttribute("src").split("?")[0] === src) img.src = `${src}?r=${n + 1}`; }, 700 * (n + 1)); }
+};
+addEventListener("error", (ev) => { if (ev.target instanceof HTMLImageElement && ev.target.isConnected) again(ev.target); }, true);
+for (const img of document.images) if (img.getAttribute("src") && img.complete && !img.naturalWidth) again(img);
+
 // pack pages: the strip of pictures
 $("g-thumbs")?.addEventListener("click", (ev) => {
   const b = ev.target.closest("button");
