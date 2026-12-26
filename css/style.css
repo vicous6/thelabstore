@@ -184,7 +184,19 @@ details p { padding: 0 0 1.2rem 1.1rem; }
   .nav a { padding-inline: .6rem; }
   .kinds { width: 100%; }
   .kinds a { flex: 1; text-align: center; padding-inline: .4rem; }
+  .home-head { padding-block: 1.4rem 1.1rem; gap: 1rem; }
   .packs, .prose .places { grid-template-columns: minmax(0, 1fr); }
+  .packs { gap: 1.1rem; }
+  .pack-text { padding: 1rem 1.15rem 1.15rem; }
+  .pack-text span { margin: .25rem 0 .45rem; line-height: 1.5; }
+  .product { padding-top: 0; gap: 1.3rem; }
+  .gallery { margin-inline: -1.25rem; }
+  .gallery > img { border-radius: 0; }
+  .thumbs { padding-inline: 1.25rem; scrollbar-width: none; }
+  .thumbs button { width: 88px; }
+  .info .actions > * { flex: 1 0 100%; text-align: center; }
+  section.wrap { margin-top: 3rem; }
+  .tour { border-radius: var(--r); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .9rem .6rem; }
   .card span { font-size: .8rem; }
   .search { width: 100%; }
