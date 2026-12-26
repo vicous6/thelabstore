@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://vicous6.github.io/thelabstore/sitemap.xml
+Sitemap: https://unity.thelabstore.pro/sitemap.xml
