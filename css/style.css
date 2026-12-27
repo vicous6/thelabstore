@@ -210,3 +210,4 @@ details p { padding: 0 0 1.2rem 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.prose p + h2 { margin-top: 2.2rem; }
