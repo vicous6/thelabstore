@@ -17,6 +17,19 @@ $("g-thumbs")?.addEventListener("click", (ev) => {
   for (const o of $("g-thumbs").children) o.setAttribute("aria-pressed", o === b);
 });
 
+// the tour: YouTube is only called when the visitor presses play
+document.querySelector("[data-yt]")?.addEventListener("click", (ev) => {
+  if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  const a = ev.currentTarget, f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.title = a.dataset.title;
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  a.replaceWith(f);
+  f.focus();
+});
+
 // home: environments or props
 if ($("kinds")) {
   const pick = () => {

@@ -134,7 +134,12 @@ dialog::backdrop { background: rgba(8, 9, 11, .82); }
 .info h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
 .line { color: var(--soft); font-size: 1.1rem; margin: .8rem 0 1.4rem; }
 .facts { margin-top: 1.8rem; }
-.tour { width: 100%; border-radius: var(--r-lg); background: #000; }
+.tour { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: #000; }
+.tour a, .tour img, .tour iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.tour a:focus-visible { outline-offset: -4px; }
+.play { position: absolute; inset: 0; margin: auto; width: clamp(3.6rem, 9vw, 5.4rem); height: clamp(3.6rem, 9vw, 5.4rem); display: grid; place-items: center; border-radius: 50%; background: var(--amber); color: var(--ink); box-shadow: 0 6px 30px rgba(0, 0, 0, .45); transition: transform .15s; }
+.play svg { width: 60%; height: 60%; fill: currentColor; stroke: none; }
+.tour a:hover .play { transform: scale(1.08); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
 .two h2 { margin-bottom: 1rem; }
 .prose > * { max-width: 44rem; }
