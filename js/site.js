@@ -36,7 +36,9 @@ if ($("kinds")) {
     const links = [...$("kinds").children], on = links.find((a) => a.hash === location.hash) || links[0], kind = on.hash.slice(1);
     for (const a of links) a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     for (const p of $("packs").children) p.hidden = kind !== "all" && p.dataset.kind !== kind;
-    $("packs").classList.toggle("one", $("packs").querySelectorAll(":scope > :not([hidden])").length === 1);
+    const n = $("packs").querySelectorAll(":scope > :not([hidden])").length;
+    $("packs").classList.toggle("one", n === 1);
+    $("packs").classList.toggle("lead", n > 1 && n % 2 === 1);
   };
   addEventListener("hashchange", pick);
   pick();
